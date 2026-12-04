@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102522">
+<title>季節の扉 | 一年中のアドベントカレンダー</title>
+<style>
+*{box-sizing:border-box}body{--bg:#102522;--ink:#faf2dc;--muted:#c8d2bd;--accent:#f2c787;margin:0;background:radial-gradient(ellipse at 85% 0%,var(--glow,#29483f),transparent 58%),var(--bg);color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}main{width:min(1080px,92%);margin:auto;padding:28px 0 48px}header,.monthbar,.progress-label,.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #fff3;padding-bottom:18px}.brand{font-family:serif;letter-spacing:.14em}.pill,.arrow,.close{border:1px solid #fff4;background:#ffffff0a;border-radius:99px;padding:8px 15px}.hero{padding:56px 0 36px;position:relative;overflow:hidden}.hero::after{content:'✧';position:absolute;right:5%;top:-.29em;font:300px Georgia;color:var(--accent);opacity:.13;pointer-events:none}.eyebrow{color:var(--accent);font-size:.84rem;letter-spacing:.15em}h1,h2{font-family:"Yu Mincho", "Hiragino Mincho ProN",serif;font-weight:500}h1{font-size:clamp(2.8rem,8vw,6rem);margin:0;line-height:1.2;letter-spacing:.06em}.hero p:last-child,.hint,footer{color:var(--muted);line-height:1.7}.calendar{border:1px solid #fff3;background:#0002;border-radius:24px;padding:clamp(14px,3.6vw,34px)}h2{margin:0;font-size:clamp(1.35rem,4vw,2.2rem)}.progress-label{font-size:.82rem;margin:20px 0 8px;color:var(--muted)}progress{display:block;width:100%;height:5px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#fff2}progress::-webkit-progress-bar{background:#fff2}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,12px)}.week{margin:22px 0 8px;text-align:center;color:var(--muted);font-size:.78rem}.door{position:relative;min-height:clamp(46px,8vw,82px);border:1px solid #fff3;border-radius:12px 12px 5px 5px;background:#fff1;display:grid;place-content:center;gap:2px;font-family:Georgia,serif;font-size:clamp(1rem,3vw,1.55rem);transition:background .2s,transform .2s}.door:hover:not([aria-disabled=true]){transform:translateY(-3px);background:#fff2}.door[aria-disabled=true]{color:var(--muted);background:#0002;cursor:default}.door.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.door.opened{background:var(--accent);color:#24241b;border-color:transparent}.door.today.opened{outline:2px solid var(--accent);outline-offset:2px}.mark{font: .61rem system-ui,sans-serif;line-height:1}.hint{font-size:.82rem;margin-bottom:0}footer{text-align:center;font-size:.82rem;padding-top:20px}dialog{width:min(440px,90vw);border:1px solid #fff4;border-radius:22px;background:var(--bg);color:var(--ink);padding:30px;box-shadow:0 22px 80px #0008}dialog::backdrop{background:#0009}.close{float:right}dialog p{line-height:1.8}dialog .eyebrow{margin-top:12px}#category{color:var(--accent)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="brand">✦ 季節の扉</span><button class="pill" id="today">今日へ</button></header>
+<section class="hero">
+<p class="eyebrow" id="season"></p>
+<h1>季節の扉</h1>
+<p id="intro"></p>
+</section>
+<section class="calendar" aria-labelledby="month">
+<div class="calendar-head">
+<h2 id="month" aria-live="polite"></h2>
+<div class="monthbar">
+<button class="arrow" id="previous" aria-label="前の月">‹</button>
+<button class="arrow" id="next" aria-label="次の月">›</button>
+</div>
+</div>
+<div class="progress-label"><label for="progress">開けた扉</label><span id="count" aria-live="polite"></span></div>
+<progress id="progress" value="0" max="31"></progress>
+<div class="week" aria-hidden="true"><span>日</span><span>月</span><span>火</span><span>水</span><span>木</span><span>金</span><span>土</span></div>
+<div class="grid" id="grid"></div>
+<p class="hint">過ぎた日と今日の扉を開けられます。開けた扉は何度でも見返せます。</p>
+</section>
+<footer>日付は日本時間。開けた記録はこのブラウザーに保存されます。</footer>
+</main>
+<dialog id="surprise" aria-labelledby="giftTitle">
+<form method="dialog"><button class="close" aria-label="閉じる">×</button></form>
+<p class="eyebrow" id="giftDate"></p>
+<p id="category"></p>
+<h2 id="giftTitle"></h2>
+<p id="giftBody"></p>
+</dialog>
+<script>
+"use strict";
+const months = [
+ ["冬の朝","澄んだ空気のなか、新しい年の扉をひらく。","霜・朝日・白い息・湯気・年賀状・冬の星","#264851"],
+ ["春待ち","冬の景色に、小さな春の気配を探そう。","梅のつぼみ・春一番・マフラー・夕焼け・豆・手袋","#493547"],
+ ["芽吹き","風がやわらぐころ、春の始まりを見つけよう。","つくし・春の風・卒業・菜の花・鳥の声・春の雲","#394731"],
+ ["花のころ","新しい毎日に、ひとつずつ春の楽しみを。","桜・花びら・新しいノート・春雨・若葉・花壇","#553848"],
+ ["緑の風","窓を開けたくなる季節。緑の気配を集めよう。","新緑・木漏れ日・風車・青空・草原・遠足","#385339"],
+ ["雨の庭","雨の日の音や色を、扉の向こうに集めました。","あじさい・雨粒・傘・水たまり・雨音・虹","#30465c"],
+ ["夏の入口","長い昼と短い夜。夏の発見をひとつずつ。","七夕・短冊・入道雲・風鈴・朝顔・夕立","#284d5b"],
+ ["真夏の空","夏の思い出になる、小さなひとときを。","花火・すいか・海辺・セミ・日陰・夕涼み","#56412f"],
+ ["月の夜","夏の名残と秋の始まりを、毎日少しずつ。","月・すすき・虫の声・秋風・夜空・ぶどう","#403b58"],
+ ["秋の色","道ばたに落ちている、秋の楽しみを拾おう。","どんぐり・金木犀・落ち葉・秋晴れ・かぼちゃ・栗","#5b3b30"],
+ ["冬支度","日が短くなるころ、あたたかい楽しみを。","紅葉・いちょう・焼きいも・夕暮れ・毛布・湯気","#553d32"],
+ ["冬の灯り","クリスマスまでの毎日も、年の瀬の一日も。","雪・キャンドル・リース・星・贈り物・冬の街","#29483f"],
+];
+
+const activities = [
+ ["観察","今日の色",s=>`「${s}」から連想する色をひとつ決めて、今日見かけたものの中からその色を探そう。`],
+ ["読書","本のなかの季節",s=>`好きな本を一冊開いて、「${s}」が出てきそうな場面を想像しながら、５分だけ読んでみよう。`],
+ ["創作","三行の物語",s=>`「${s}」をきっかけに、ふしぎな出来事が始まる三行の物語を書いてみよう。`],
+ ["工作","小さなしおり",s=>`細長い紙に「${s}」を描いて、いま読んでいる本にはさんでみよう。`],
+ ["ことば","明日の自分へ",s=>`「${s}」を題に、今日の気分をひとことでメモしよう。明日の自分が見てわかるように日付も添えてみよう。`],
+ ["想像","音のある絵",s=>`「${s}」のある風景を思い浮かべ、そこに聞こえてきそうな音を三つ考えてみよう。`],
+];
+const special = {
+ "1-1":["新年","未来の自分への手紙","年の終わりの自分に、今年やってみたいことをひとつ書こう。来年の元日に読み返せる場所にしまっておこう。"],
+ "12-24":["クリスマスイブ","サンタの見た窓","真夜中、屋根を歩いていたサンタが見つけた、ひとつだけ明るい窓。その窓の向こうに何があるか、物語の続きを考えてみよう。"],
+ "12-25":["クリスマス","ひみつの贈り物","今日もらってうれしかった言葉や出来事を思い出そう。今度は自分から誰かに、短い「ありがとう」を贈ってみよう。"],
+ "12-31":["大みそか","今年のベスト３","今年見つけた好きなものを三つ並べよう。本でも、おやつでも、好きな景色でも。来年も残しておきたい思い出に日付を添えよう。"],
+};
+const get = id => document.getElementById(id);
+const clock = new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",year:"numeric",month:"numeric",day:"numeric"});
+function now(){
+ const parts = Object.fromEntries(clock.formatToParts(new Date()).map(({type,value})=>[type,Number(value)]));
+ return [parts.year,parts.month-1,parts.day];
+}
+const key = (year,month,day) => year*10000+(month+1)*100+day;
+const storageKey = "seasonal-doors-v1";
+let opened = new Set();
+try{
+ const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+ if(Array.isArray(saved)) opened = new Set(saved);
+}catch{}
+let [year,month] = now();
+let renderedToday;
+function openDoor(day,button){
+ const dateKey = key(year,month,day);
+ if(dateKey > key(...now())) return;
+ opened.add(dateKey);
+ try{localStorage.setItem(storageKey,JSON.stringify([...opened]));}catch{}
+ const [category,title,body] = special[(month+1)+"-"+day] || dailyGift(day);
+ get("giftDate").textContent = year+"年"+(month+1)+"月"+day+"日";
+ get("category").textContent = category;
+ get("giftTitle").textContent = title;
+ get("giftBody").textContent = body;
+ paintDoor(button,day,dateKey,key(...now()));
+ updateProgress();
+ get("surprise").showModal();
+}
+function dailyGift(day){
+ const themes = months[month][2].split("・");
+ const [category,title,write] = activities[(day-1+month)%activities.length];
+ const theme = themes[(day-1+Math.floor((day-1)/activities.length))%themes.length];
+ return [category,title+" · "+theme,write(theme)];
+}
+const daysInMonth = () => new Date(Date.UTC(year,month+1,0)).getUTCDate();
+function updateProgress(){
+ const count = Array.from({length:daysInMonth()},(_,i)=>key(year,month,i+1)).filter(value=>opened.has(value)).length;
+ get("count").textContent = count+" / "+daysInMonth();
+ get("progress").max = daysInMonth();
+ get("progress").value = count;
+}
+function paintDoor(button,day,value,current){
+ const locked = value>current;
+ const done = opened.has(value) && !locked;
+ button.className = "door"+(value===current?" today":"")+(done?" opened":"");
+ button.setAttribute("aria-disabled",String(locked));
+ button.setAttribute("aria-label",day+"日"+(locked?"・日付が来ると開きます":done?"・開封済み":"・開ける"));
+ if(value===current) button.setAttribute("aria-current","date");
+ button.replaceChildren(document.createTextNode(day));
+ const mark = document.createElement("span");
+ mark.className = "mark";
+ mark.setAttribute("aria-hidden","true");
+ mark.textContent = locked?"·":done?"✓":"✦";
+ button.append(mark);
+}
+function render(){
+ const [season,intro,,glow] = months[month];
+ document.body.style.setProperty("--glow",glow);
+ get("season").textContent = season;
+ get("intro").textContent = intro;
+ get("month").textContent = year+"年 "+(month+1)+"月";
+ updateProgress();
+ const grid = get("grid");
+ grid.replaceChildren();
+ renderedToday = key(...now());
+ const firstDay = new Date(Date.UTC(year,month,1)).getUTCDay();
+ for(let day=1;day<=daysInMonth();day++){
+  const button = document.createElement("button");
+  button.type = "button";
+  if(day===1) button.style.gridColumnStart = firstDay+1;
+  paintDoor(button,day,key(year,month,day),renderedToday);
+  button.addEventListener("click",()=>openDoor(day,button));
+  grid.append(button);
+ }
+}
+function move(delta){
+ const date = new Date(Date.UTC(year,month+delta,1));
+ year = date.getUTCFullYear();
+ month = date.getUTCMonth();
+ render();
+}
+get("previous").onclick = ()=>move(-1);
+get("next").onclick = ()=>move(1);
+get("today").onclick = ()=>{[year,month]=now();render();get("grid").querySelector(".today")?.focus();};
+setInterval(()=>{if(renderedToday!==key(...now())&&!get("surprise").open) render();},15000);
+render();
+
+</script>
+</body></html>
