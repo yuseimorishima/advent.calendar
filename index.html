@@ -7,12 +7,50 @@
 <title>季節の扉 | 一年中のアドベントカレンダー</title>
 <style>
 *{box-sizing:border-box}body{--bg:#102522;--ink:#faf2dc;--muted:#c8d2bd;--accent:#f2c787;margin:0;background:radial-gradient(ellipse at 85% 0%,var(--glow,#29483f),transparent 58%),var(--bg);color:var(--ink);font-family:system-ui,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--accent);outline-offset:4px}main{width:min(1080px,92%);margin:auto;padding:28px 0 48px}header,.monthbar,.progress-label,.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:14px}header{border-bottom:1px solid #fff3;padding-bottom:18px}.brand{font-family:serif;letter-spacing:.14em}.pill,.arrow,.close{border:1px solid #fff4;background:#ffffff0a;border-radius:99px;padding:8px 15px}.hero{padding:56px 0 36px;position:relative;overflow:hidden}.hero::after{content:'✧';position:absolute;right:5%;top:-.29em;font:300px Georgia;color:var(--accent);opacity:.13;pointer-events:none}.eyebrow{color:var(--accent);font-size:.84rem;letter-spacing:.15em}h1,h2{font-family:"Yu Mincho", "Hiragino Mincho ProN",serif;font-weight:500}h1{font-size:clamp(2.8rem,8vw,6rem);margin:0;line-height:1.2;letter-spacing:.06em}.hero p:last-child,.hint,footer{color:var(--muted);line-height:1.7}.calendar{border:1px solid #fff3;background:#0002;border-radius:24px;padding:clamp(14px,3.6vw,34px)}h2{margin:0;font-size:clamp(1.35rem,4vw,2.2rem)}.progress-label{font-size:.82rem;margin:20px 0 8px;color:var(--muted)}progress{display:block;width:100%;height:5px;appearance:none;border:0;border-radius:8px;overflow:hidden;background:#fff2}progress::-webkit-progress-bar{background:#fff2}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.week,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,12px)}.week{margin:22px 0 8px;text-align:center;color:var(--muted);font-size:.78rem}.door{position:relative;min-height:clamp(46px,8vw,82px);border:1px solid #fff3;border-radius:12px 12px 5px 5px;background:#fff1;display:grid;place-content:center;gap:2px;font-family:Georgia,serif;font-size:clamp(1rem,3vw,1.55rem);transition:background .2s,transform .2s}.door:hover:not([aria-disabled=true]){transform:translateY(-3px);background:#fff2}.door[aria-disabled=true]{color:var(--muted);background:#0002;cursor:default}.door.today{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}.door.opened{background:var(--accent);color:#24241b;border-color:transparent}.door.today.opened{outline:2px solid var(--accent);outline-offset:2px}.mark{font: .61rem system-ui,sans-serif;line-height:1}.hint{font-size:.82rem;margin-bottom:0}footer{text-align:center;font-size:.82rem;padding-top:20px}dialog{width:min(440px,90vw);border:1px solid #fff4;border-radius:22px;background:var(--bg);color:var(--ink);padding:30px;box-shadow:0 22px 80px #0008}dialog::backdrop{background:#0009}.close{float:right}dialog p{line-height:1.8}dialog .eyebrow{margin-top:12px}#category{color:var(--accent)}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.christmas[hidden]{display:none}
+.christmas{position:relative;isolation:isolate;overflow:hidden;min-height:470px;margin:26px 0 22px;border:1px solid #a2cad855;border-radius:24px;text-align:center;background:radial-gradient(ellipse at 78% 30%,#31466f,transparent 47%),linear-gradient(#0d1735,#1e3850 83%,#b3cdd6 83%);color:#fff3db}
+.christmas-copy{position:relative;z-index:2;padding:40px 16px 156px;text-shadow:0 2px 14px #080f26}
+.christmas-copy .eyebrow{margin:0 0 10px}
+.christmas h1{font-size:clamp(2.1rem,7vw,4.5rem)}
+.countdown{margin:9px 0 0;font-size:clamp(1.15rem,4vw,1.6rem)}
+.countdown strong{font:500 clamp(4rem,12vw,7rem)/1 Georgia,serif;color:#ffe2a5;margin:0 .13em}
+.scene{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sky-moon{position:absolute;top:42px;right:10%;width:54px;aspect-ratio:1;border-radius:50%;background:#fff1ce;box-shadow:0 0 35px #ffeab67a;opacity:.85}
+.snow{position:absolute;inset:-100px 0 0;opacity:.62;background-image:radial-gradient(circle,#fff 1px,transparent 2px),radial-gradient(circle,#fff 1.5px,transparent 2.5px);background-size:109px 100px,173px 100px;background-position:13px 15px,45px 70px;animation:snowfall 8s linear infinite}
+@keyframes snowfall{to{transform:translateY(100px)}}
+.village-track{position:absolute;bottom:0;left:0;display:flex;width:max-content;animation:village-pan 48s linear infinite}
+.village-track.distant{bottom:55px;opacity:.48;animation-duration:100s}
+@keyframes village-pan{to{transform:translateX(-33.333333333%)}}
+.village-strip{position:relative;width:960px;height:132px;border-bottom:15px solid #b3cdd6}
+.distant .village-strip{border-bottom:0;height:120px}
+.house{position:absolute;bottom:0;left:var(--x);width:var(--w);height:var(--h);background:var(--wall);border-radius:2px;box-shadow:inset -8px 0 #0a183038}
+.house::before{content:'';position:absolute;bottom:100%;left:-8%;width:116%;height:34px;background:linear-gradient(#f1f8fb 38%,#a9c4d1 39%,#9ab7ca 59%,#23314b 60%);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.house::after{content:'';position:absolute;bottom:0;left:42%;width:20%;height:36%;background:#182d43;border-radius:50% 50% 0 0}
+.windows{position:absolute;top:23%;left:14%;width:15%;height:25%;border-radius:2px;background:#ffdf8e;box-shadow:0 0 10px #ffd36c,calc(var(--w) * .56) 0 #ffdf8e,calc(var(--w) * .56) 0 10px #ffd36c}
+.fir{position:absolute;left:var(--x);bottom:0;width:var(--w);height:var(--h);background:linear-gradient(125deg,#bcd4dc,#53818b 34%,#243c55 67%);clip-path:polygon(50% 0,73% 35%,64% 35%,86% 60%,73% 60%,100% 90%,56% 90%,56% 100%,44% 100%,44% 90%,0 90%,27% 60%,14% 60%,36% 35%,27% 35%)}
+.scene-toggle{position:absolute;z-index:3;bottom:19px;right:15px;background:#13243b;border-color:#deedf699;font-size:.8rem}
+.christmas.paused .snow,.christmas.paused .village-track{animation-play-state:paused}
+@media(max-width:540px){.christmas{min-height:375px}.christmas-copy{padding-top:31px;padding-bottom:125px}.sky-moon{right:7%;top:28px;width:36px}}
+@media(prefers-reduced-motion:reduce){.christmas:not(.motion-opt-in) .snow,.christmas:not(.motion-opt-in) .village-track{animation-play-state:paused}}
 </style>
 </head>
 <body>
 <main>
 <header><span class="brand">✦ 季節の扉</span><button class="pill" id="today">今日へ</button></header>
-<section class="hero">
+
+<section class="christmas" id="christmas" aria-labelledby="christmasTitle" hidden>
+<div class="scene" aria-hidden="true"><div class="sky-moon"></div>
+<div class="village-track distant"><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div></div>
+<div class="village-track"><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div><div class="village-strip"><span class="house" style="--x:30px;--w:76px;--h:57px;--wall:#8b5057"><i class="windows"></i></span><span class="house" style="--x:125px;--w:54px;--h:45px;--wall:#55757d"><i class="windows"></i></span><span class="house" style="--x:258px;--w:82px;--h:65px;--wall:#98675e"><i class="windows"></i></span><span class="house" style="--x:393px;--w:62px;--h:52px;--wall:#715975"><i class="windows"></i></span><span class="house" style="--x:507px;--w:93px;--h:76px;--wall:#52767d"><i class="windows"></i></span><span class="house" style="--x:672px;--w:71px;--h:52px;--wall:#a06562"><i class="windows"></i></span><span class="house" style="--x:843px;--w:76px;--h:60px;--wall:#6b5e77"><i class="windows"></i></span><span class="fir" style="--x:3px;--w:31px;--h:58px"></span><span class="fir" style="--x:190px;--w:62px;--h:95px"></span><span class="fir" style="--x:350px;--w:44px;--h:66px"></span><span class="fir" style="--x:460px;--w:43px;--h:72px"></span><span class="fir" style="--x:610px;--w:52px;--h:84px"></span><span class="fir" style="--x:752px;--w:40px;--h:63px"></span><span class="fir" style="--x:790px;--w:47px;--h:78px"></span><span class="fir" style="--x:925px;--w:32px;--h:58px"></span></div></div><div class="snow"></div></div>
+<div class="christmas-copy">
+<p class="eyebrow">12月25日までのカウントダウン</p>
+<h1 id="christmasTitle">クリスマス村</h1>
+<p class="countdown" id="christmasCountdown"></p>
+</div>
+<button type="button" class="pill scene-toggle" id="sceneToggle">動きを止める</button>
+</section>
+<section class="hero" id="seasonalHero">
 <p class="eyebrow" id="season"></p>
 <h1>季節の扉</h1>
 <p id="intro"></p>
@@ -128,6 +166,7 @@ function paintDoor(button,day,value,current){
  button.append(mark);
 }
 function render(){
+ renderChristmas();
  const [season,intro,,glow] = months[month];
  document.body.style.setProperty("--glow",glow);
  get("season").textContent = season;
@@ -153,6 +192,44 @@ function move(delta){
  month = date.getUTCMonth();
  render();
 }
+
+const village = get("christmas");
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const sceneToggle = get("sceneToggle");
+function isScenePaused(){
+ return village.classList.contains("paused") ||
+   (motionPreference.matches && !village.classList.contains("motion-opt-in"));
+}
+function updateSceneButton(){
+ sceneToggle.textContent = isScenePaused() ? "動きを再開" : "動きを止める";
+}
+sceneToggle.onclick = ()=>{
+ const wasPaused = isScenePaused();
+ village.classList.toggle("paused", !wasPaused);
+ if(wasPaused) village.classList.add("motion-opt-in");
+ updateSceneButton();
+};
+motionPreference.addEventListener("change", ()=>{
+ village.classList.remove("motion-opt-in");
+ updateSceneButton();
+});
+updateSceneButton();
+function renderChristmas(){
+ village.hidden = month !== 11;
+ get("seasonalHero").hidden = !village.hidden;
+ if(village.hidden) return;
+ const [todayYear,todayMonth,todayDay] = now();
+ const days = (Date.UTC(year,11,25) - Date.UTC(todayYear,todayMonth,todayDay))/86400000;
+ const countdown = get("christmasCountdown");
+ if(days > 0){
+  const number = document.createElement("strong");
+  number.textContent = days;
+  countdown.replaceChildren("クリスマスまであと", number, "日");
+ }else{
+  countdown.textContent = days === 0 ? "今日はクリスマス！" : "クリスマスの扉をもう一度";
+ }
+}
+
 get("previous").onclick = ()=>move(-1);
 get("next").onclick = ()=>move(1);
 get("today").onclick = ()=>{[year,month]=now();render();get("grid").querySelector(".today")?.focus();};
